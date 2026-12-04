@@ -1,15 +1,19 @@
-# @ink/raising-html
+# HTML raising
 
-Source capture and partial raising into the Ink web-language representation.
+`raise(source, options)` captures HTML with pinned parse5, preserving implied
+nodes, document modes, template fragments, namespaces and source locations.
+`emitDocumentInk(unit)` compiles that captured document into ordinary Ink records
+and executable tree-query functions from the `@ink/web-runtime` document library.
+The existing generic Ink lowerings handle the resulting core.
 
-This is a development implementation. Full ECMAScript/TypeScript semantics, HTML/CSS browser execution, arbitrary React/Three.js projects, source correspondence, complete target/standards conformance and performance remain unfinished. Publication is not a completion claim.
+The shared compiler supports `checkInk(unit, {mode: 'document', compiler, output})`
+and `compileInk(admitted, {target: 'javascript' | 'rust'})`. The CLI accepts
+`--mode document` for `ink-source`, `check-ink` and `build`.
 
-Install from this public Git repository:
+This data layer is a foundation for the requested browser runtime. Runtime HTML
+parsing, JavaScript DOM wrappers, ownership, mutation, live collections, events,
+scripts, CSS/layout/painting and complete source/standards conformance remain
+unfinished. Parser trust, finite execution checks and source-equivalence proofs
+are separate obligations.
 
-```sh
-npm install git+https://github.com/siliconjungle/ink-raising-html.git
-```
-
-Internal Ink dependencies use exact 40-character public Git commit pins. An npm registry release is not implied. The package includes its own source and license; no private workspace runtime directory is required.
-
-Run the package boundary check with `npm test`. Use an independently installed Ink compiler executable when calling admission/lowering APIs.
+Install this development library from `git+https://github.com/siliconjungle/ink-raising-html.git`. Internal dependencies use full Git commit pins. An npm registry release and complete web-platform support are not implied.

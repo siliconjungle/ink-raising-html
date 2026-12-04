@@ -1,5 +1,6 @@
 import {parse, parseFragment} from 'parse5';
 import {createUnit, WebDiagnostic} from '@ink/web-ir';
+export {emitDocumentInk} from './document.mjs';
 
 export function raise(source, {filename = '<source>', fragment = false, scriptingEnabled = true} = {}) {
   if (typeof source !== 'string') throw new WebDiagnostic('html-input', 'HTML source must be a string');
