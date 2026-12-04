@@ -1,0 +1,25 @@
+{
+  "name": "@ink/raising-html",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "exports": "./index.mjs",
+  "dependencies": {
+    "parse5": "8.1.1",
+    "@ink/web-ir": "git+https://github.com/siliconjungle/ink-web-ir.git#2e58c36d0a9b7577856936a314f567d83c502b8d"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/siliconjungle/ink-raising-html.git"
+  },
+  "homepage": "https://github.com/siliconjungle/ink-raising-html#readme",
+  "bugs": {
+    "url": "https://github.com/siliconjungle/ink-raising-html/issues"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
