@@ -41,9 +41,9 @@ export function emitDocumentInk(unit,{moduleName}={}) {
     });
     return `d.Node{kind:${kind},name:${list(kind===10?tree.name:tree.tagName??tree.nodeName)},namespace:${list(tree.namespaceURI)},data:${list(kind===3?tree.value:kind===8?tree.data:'')},public_id:${list(tree.publicId)},system_id:${list(tree.systemId)},mode:${list(tree.mode)},attributes:[${attributes}],parent:${parent===null?'None':`Some(${parent})`},children:${JSON.stringify(children)},template_content:${content===null?'None':`Some(${content})`}}`;
   });
-  const source=`module ${name};\nimport ${JSON.stringify(runtimeFile('document.ink'))} as d;\nfn html_document()->d.Document{return d.Document{root:${root},nodes:[${records}]};}\nfn html_text_content()->Result<Option<List<u32>>,d.Error>{let document=html_document();return d.text_content(document,document.root);}\n`;
-  return {source,exports:[{source:'html_document',pure:'html_document'},{source:'html_text_content',pure:'html_text_content'}],
+  const source=`module ${name};\nimport ${JSON.stringify(runtimeFile('document.ink'))} as d;\nimport ${JSON.stringify(runtimeFile('dom-tree.ink'))} as tree;\nfn html_document()->d.Document{return d.Document{root:${root},nodes:[${records}]};}\nfn html_text_content()->Result<Option<List<u32>>,d.Error>{let document=html_document();return d.text_content(document,document.root);}\nfn html_tree()->Result<tree.Mutation,tree.Failure>{return tree.import_document(tree.empty(),html_document(),true);}\n`;
+  return {source,exports:[{source:'html_document',pure:'html_document'},{source:'html_text_content',pure:'html_text_content'},{source:'html_tree',pure:'html_tree'}],
     document:{root,nodes:nodes.length,fragment:unit.tree.nodeName==='#document-fragment'},
     frontend:{format:'ink-web-html-document-frontend-v1',unit_identity:unit.identity,source_sha256:unit.source_sha256,implementation_sha256:implementation,parser:unit.parser},
-    scope:'Executable parsed HTML document data and ordinary tree queries. Trusted parse5 capture; no source-equivalence proof, executable browser DOM/mutation/events/scripts/CSS/layout/paint, target or platform conformance is granted.'};
+    scope:'Executable parsed HTML data, ordinary queries and initialization of the ownership/mutation tree kernel. Trusted parse5 capture; no source-equivalence proof, JS DOM wrappers, runtime parser, observers/live ranges/custom-element/connection hooks/events/scripts/CSS/layout/paint, target or full platform conformance is granted.'};
 }

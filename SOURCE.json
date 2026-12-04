@@ -1,15 +1,15 @@
 {
   "format": "ink-web-public-source-export-v2",
-  "source_revision": "20e672ce17094d913d218d9c3baaba6ec4195e3a",
+  "source_revision": "020a4976e0f273a96cf642b9ec9b562cf8f3a554",
   "source_package": "@ink/raising-html",
   "source_files": {
-    "packages/raising-html/document.mjs": "ab0a6608f5cae55781ae60b731f1a077b7b0a9dc300db36202278274e339879b",
+    "packages/raising-html/document.mjs": "94f180410ef41d3a017949f154c693c53c24934e20f4243f7869b4d84c5fc4b0",
     "packages/raising-html/index.mjs": "1b92543cd8a16e03be17e3ac910e33d6215ecb43e743830e81622b8cada7d62e"
   },
   "internal_dependencies": {
     "@ink/web-ir": "2e58c36d0a9b7577856936a314f567d83c502b8d",
-    "@ink/web-runtime": "8bb1ece2bea15248b47174107b5ae7f9575ccb07"
+    "@ink/web-runtime": "db100531f9a265b0808f20022c2c9666706e0ff8"
   },
-  "previous_public_commit": "ed81058319c156a0cffd649962e62098deaf12c3",
+  "previous_public_commit": "21ee43c860e42e85e64b445033ec182ce8bbcdbf",
   "scope": "Exact authored implementation/runtime source with derived repository/dependency/documentation metadata. Preserves public Git ancestry. Publication is not a source-equivalence or full language/browser/target/performance claim."
 }
